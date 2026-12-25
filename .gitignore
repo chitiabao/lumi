@@ -1,42 +1,26 @@
-# 本地工具和工作记录
-.trae*/
-.impeccable/
-.screenshots/
-.vscode/
-.idea/
-.cursor*/
-.claude/
-.codex/
-.agent*/
-[Aa][Gg][Ee][Nn][Tt]*/
-docs/
-*.[mM][dD]
+# 隐藏文件和目录
+.*
+!.gitignore
+
+# 本地文档和素材
+/docs/
+*.md
 *.mdx
 *.docx
 !/README.md
-/PRODUCT.*
 /lumi-*/
 /宣传/
 
 # 本地配置与缓存
-.env*
-.npmrc
 *.pem
 *.key
 *.pfx
 *.p12
 *.log
-.venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
 node_modules/
-.next/
 cache/
-.DS_Store
 Thumbs.db
 
 # 构建产物
