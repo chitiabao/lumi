@@ -1,0 +1,10 @@
+{
+  "snapshot": {"projectId":"fixture","revision":1,"parent":0,"designVersion":1,"config":{
+    "format":"chip-v1","name":"空白工程","requirement":"","assumptions":[],
+    "design":{"root":"top","circuits":[{"id":"top","instances":[],"links":[],"bindings":{},"ports":[]}],"models":[],"overrides":{},"layout":{},"switches":[]},
+    "control":{"target":[],"phases":{},"word":"","table":{}},"test":{"mode":"single","centerNm":1550,"power":1,"wavelengths":[1550],"inputs":{"IN":{"re":0,"im":1}}},
+    "rules":{"maxXtDb":-20,"maxLossDb":3,"boundary":"on-chip"},"view":{},"evidence":[]}},
+  "invalid":[{"power":0},{"centerNm":1.55},{"inputs":{"IN":{"re":0,"im":"1"}}},{"mode":"invalid"}],
+  "metric":{"state":"zero-leakage","lossDb":0,"xtDb":null,"passed":true},
+  "matrix":{"inputIds":["IN"],"outputIds":["A","B"],"wavelengthNm":1550,"word":"","target":[1],"powers":[[0.5,0.005]],"normalization":"output/incident"}
+}

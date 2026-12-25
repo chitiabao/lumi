@@ -1,0 +1,82 @@
+.root {
+  display: flex;
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  overflow: hidden;
+  background: var(--background); color: var(--foreground); color-scheme: dark;
+  font: 13px/1.5 var(--studio-sans);
+  font-variant-numeric: tabular-nums;
+}
+:is(.root, .inspector) :is(button, input, select) {
+  min-width: 0; min-height: var(--control-height-sm); padding: 3px 6px;
+  border: 1px solid var(--input); border-radius: var(--radius);
+  background: var(--control); color: inherit; font: inherit; font-size: 12px;
+}
+:is(.root, .inspector) :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; white-space: nowrap; }
+:is(.root, .inspector) :is(button, a):hover { background: var(--hover); color: var(--heading); }
+:is(.root, .inspector) :focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+:is(.root, .inspector) button:disabled { opacity: .5; cursor: default; }
+.inspector button.primary { background: var(--primary); border-color: var(--primary-edge); color: var(--primary-foreground); }
+.inspector button.primary:enabled:hover { background: var(--primary-hover); }
+.inspector button.danger, .inspector [role='alert'] { color: var(--warning); }
+.inspector { min-width: 0; font: 13px/1.5 var(--studio-sans); font-variant-numeric: tabular-nums; }
+.inspector details { min-width: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.inspector details:first-child summary { padding-top: 0; }
+.add { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 8px; }
+.expose { width: 100%; margin-top: 6px; }
+.inspector summary { cursor: pointer; padding: 9px 0 3px; font-weight: 600; overflow-wrap: anywhere; }
+.inspector summary::marker { color: var(--muted-foreground); font-size: 11px; }
+.inspector p { margin: 6px 0; font-size: 12px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.inspector > p { color: var(--warning); }
+.inspector [aria-label='模型选择'] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-block: 10px; overflow-wrap: anywhere; }
+.inspector [aria-label='模型选择'] h3 { font-weight: 600; color: var(--heading); }
+.inspector [aria-label='模型选择'] small { display: block; font-size: 12px; color: var(--muted-foreground); }
+.inspector [aria-label='模型选择'] select { width: 100%; cursor: pointer; }
+@supports (appearance: base-select) {
+  .inspector [aria-label='模型选择'] select,
+  .inspector [aria-label='模型选择'] select::picker(select) { appearance: base-select; white-space: normal; overflow-wrap: anywhere; }
+  .inspector [aria-label='模型选择'] select::picker(select) { width: anchor-size(width); background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--input); }
+  .inspector [aria-label='模型选择'] option { padding: 6px; cursor: pointer; white-space: normal; }
+  .inspector [aria-label='模型选择'] option:hover { background: var(--hover); }
+}
+.inspector [aria-label='模型选择'] div:has(> button) { display: flex; flex-wrap: wrap; gap: 6px; }
+.inspector [aria-label='模型选择'] button { flex: 1 1 max-content; min-height: var(--control-height); white-space: normal; }
+.inspector [aria-label='模型选择'] button:enabled:hover { border-color: var(--primary-edge); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin: 5px 0; font-size: 12px; overflow-wrap: anywhere; }
+.row select { flex: 1; }
+.row button { flex-shrink: 0; }
+.row input:not([type='checkbox']) { width: 100px; background: var(--card); }
+.row input[aria-invalid='true'] { border-color: var(--warning); }
+.row input[type='checkbox'] { min-height: 16px; accent-color: var(--primary); }
+.row:has(input[type='checkbox']) { justify-content: flex-start; }
+.row:has([role='alert']) { flex-wrap: wrap; }
+.tree { margin-top: 4px; }
+.branch .branch { padding-left: 12px; border-left: 1px solid var(--border); }
+.branch .row { margin: 0; gap: 0; border-radius: 4px; }
+.branch [data-active='true'] { background: var(--accent); color: var(--accent-foreground); }
+.branch .row button, .bar button { background: transparent; border: none; }
+.branch .toggle, .branch .enter { width: 24px; padding: 3px; }
+.branch .instance { flex: 1; justify-content: space-between; gap: 6px; }
+.instance span, .instance small { overflow: hidden; text-overflow: ellipsis; }
+.instance small { max-width: 48%; font: 12px var(--studio-mono); color: var(--muted-foreground); }
+.stage { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 36px minmax(0, 1fr) 30px; background: var(--canvas); }
+.preview .stage { grid-template-rows: minmax(0, 1fr); }
+.preview .canvas { min-height: 0; }
+.preview .canvas :is(rect, .wire) { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.bar { display: flex; align-items: center; gap: 5px; padding: 0 10px; overflow: auto; scrollbar-width: thin; white-space: nowrap; color: var(--foreground); font-size: 12px; background: var(--rail); }
+.bar > * { flex-shrink: 0; }
+.bar nav { flex: 1; min-width: 38px; overflow: auto; scrollbar-width: thin; }
+.bar .enter, .bar a { color: var(--accent-foreground); }
+.bar a { margin-left: auto; }
+.bar span { margin-right: 10px; }
+.legend::before, .actual::before { content: ''; display: inline-block; width: 18px; vertical-align: middle; margin-right: 6px; border-top: 2px dashed var(--chart-2); }
+.actual::before { border-top: 2px solid var(--chart-1); }
+.canvas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; cursor: grab; background: radial-gradient(var(--canvas-grid) .75px, transparent 1px) center / 18px 18px; }
+.canvas:active { cursor: grabbing; }
+.canvas text { fill: var(--heading); font-size: 15px; }
+.canvas .kind { fill: var(--foreground); font-size: 13px; }
+.canvas .power { fill: var(--wave-foreground); font: 12px var(--studio-mono); paint-order: stroke; stroke: var(--canvas); stroke-width: 3px; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent-foreground); }
+.wire, .target { fill: none; stroke: var(--canvas-line); }
+.wire[data-lit='true'] { stroke: var(--chart-1); }
+.target { stroke: var(--chart-2); stroke-width: 2px; stroke-dasharray: 5 4; }

@@ -1,0 +1,45 @@
+.driver-popover.lumi-tour {
+  font-family: var(--studio-sans);
+  padding: 19px;
+  width: min(362px, calc(100vw - 32px));
+  min-width: 0;
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  background: var(--popover);
+  border: 1px solid var(--input);
+  border-radius: 14px;
+  color: var(--foreground);
+  box-shadow: 0 14px 52px #05050c88;
+}
+.lumi-tour .driver-popover-arrow { display: none; }
+.lumi-tour .driver-popover-title { color: var(--heading); padding-right: 44px; font-size: 18px; }
+.lumi-tour .driver-popover-description { line-height: 1.75; font-size: 14px; }
+.lumi-tour .driver-popover-close-btn { top: 16px; right: 14px; width: 44px; font-size: 13px; color: var(--muted-foreground); }
+.lumi-tour .driver-popover-close-btn:is(:hover,:focus-visible) { color: var(--heading); }
+.lumi-tour .driver-popover-progress-text { color: var(--accent-foreground); font-variant-numeric: tabular-nums; }
+.lumi-tour .driver-popover-footer-btn, .tour-example button { color: var(--foreground); padding: 7px 12px; border: 1px solid var(--input); border-radius: 7px; background: var(--control); font-size: 13px; text-shadow: none; }
+.lumi-tour .driver-popover-footer-btn:hover, .tour-example button:hover { background: var(--hover); }
+.lumi-tour .driver-popover-next-btn { background: var(--primary); border-color: var(--primary-edge); color: white; }
+.lumi-tour .driver-popover-next-btn:hover { background: var(--primary-hover); }
+.lumi-tour button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.tour-flow, .tour-example { margin-top: 14px; background: var(--canvas); border-radius: 9px; padding: 12px; }
+.tour-flow, .tour-example div { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; }
+.tour-flow span { display: flex; align-items: center; gap: 6px; }
+.tour-flow span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--chart-1); box-shadow: 0 0 9px #73baff88; }
+.tour-flow span + span::before { background: var(--chart-2); }
+.tour-flow span:last-child::before { background: var(--success); }
+.tour-flow span:not(:last-child)::after { content: '→'; color: var(--muted-foreground); }
+.tour-example svg { width: 100%; font: 12px var(--studio-mono); fill: var(--foreground); }
+.tour-example path { stroke: var(--chart-1); stroke-width: 4; stroke-linecap: round; fill: none; }
+.tour-example path + path { stroke: var(--chart-2); }
+.tour-example button { padding: 3px 8px; color: var(--accent-foreground); }
+@media (max-width: 850px) {
+  [data-tour-root] > header .tour-actions span { display: none; }
+  [data-tour-root] > header .tour-actions :is(button,a) { padding: 5px; }
+}
+@media (max-width: 380px) {
+  .driver-popover.lumi-tour { padding: 15px; }
+  .tour-flow { padding-inline: 6px; }
+  .tour-flow span { gap: 3px; }
+}

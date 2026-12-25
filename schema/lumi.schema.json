@@ -1,0 +1,4027 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "reserved": {
+          "title": "Reserved",
+          "type": "number"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "number"
+        },
+        "deficit": {
+          "title": "Deficit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "reserved",
+        "budget",
+        "deficit"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Cancelled": {
+      "additionalProperties": false,
+      "properties": {
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "cancelled",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskId",
+        "sequence",
+        "kind"
+      ],
+      "title": "Cancelled",
+      "type": "object"
+    },
+    "CaseMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "wavelength": {
+          "title": "Wavelength",
+          "type": "integer"
+        },
+        "normalization": {
+          "enum": [
+            "incident",
+            "single"
+          ],
+          "title": "Normalization",
+          "type": "string"
+        },
+        "incidentPower": {
+          "minimum": 0,
+          "title": "Incidentpower",
+          "type": "number"
+        },
+        "referencePower": {
+          "minimum": 0,
+          "title": "Referencepower",
+          "type": "number"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "wavelength",
+        "normalization",
+        "incidentPower",
+        "referencePower",
+        "outputs",
+        "total"
+      ],
+      "title": "CaseMetrics",
+      "type": "object"
+    },
+    "CaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "wavelength": {
+          "title": "Wavelength",
+          "type": "integer"
+        },
+        "normalization": {
+          "enum": [
+            "incident",
+            "single"
+          ],
+          "title": "Normalization",
+          "type": "string"
+        },
+        "incidentPower": {
+          "minimum": 0,
+          "title": "Incidentpower",
+          "type": "number"
+        },
+        "referencePower": {
+          "minimum": 0,
+          "title": "Referencepower",
+          "type": "number"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "number"
+        },
+        "field": {
+          "$ref": "#/$defs/FieldMatrix"
+        },
+        "balance": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Balance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "wavelength",
+        "normalization",
+        "incidentPower",
+        "referencePower",
+        "outputs",
+        "total",
+        "field",
+        "balance"
+      ],
+      "title": "CaseResult",
+      "type": "object"
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Port",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "TE0",
+            "TE1"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "port",
+        "mode"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "ChipBaseline": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceRevision": {
+          "exclusiveMinimum": 0,
+          "title": "Sourcerevision",
+          "type": "integer"
+        },
+        "sourceRunId": {
+          "title": "Sourcerunid",
+          "type": "string"
+        },
+        "baselineId": {
+          "title": "Baselineid",
+          "type": "string"
+        },
+        "projectId": {
+          "title": "Projectid",
+          "type": "string"
+        },
+        "solver": {
+          "title": "Solver",
+          "type": "string"
+        },
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceRevision",
+        "sourceRunId",
+        "baselineId",
+        "projectId",
+        "solver",
+        "conditions",
+        "digest"
+      ],
+      "title": "ChipBaseline",
+      "type": "object"
+    },
+    "ChipBaselineRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceRevision": {
+          "exclusiveMinimum": 0,
+          "title": "Sourcerevision",
+          "type": "integer"
+        },
+        "sourceRunId": {
+          "title": "Sourcerunid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceRevision",
+        "sourceRunId"
+      ],
+      "title": "ChipBaselineRequest",
+      "type": "object"
+    },
+    "ChipComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "fixed",
+            "reroute",
+            "incompatible"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "before": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Before",
+          "type": "object"
+        },
+        "after": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "After",
+          "type": "object"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Counts",
+          "type": "object"
+        },
+        "rows": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "reference": {
+          "default": "",
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reasons",
+        "before",
+        "after",
+        "counts",
+        "rows",
+        "reference"
+      ],
+      "title": "ChipComparison",
+      "type": "object"
+    },
+    "ChipConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "chip-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "requirement": {
+          "default": "",
+          "title": "Requirement",
+          "type": "string"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "design": {
+          "$ref": "#/$defs/ChipDesign"
+        },
+        "control": {
+          "$ref": "#/$defs/ChipControl",
+          "default": {
+            "target": [],
+            "word": "",
+            "phases": {},
+            "table": {}
+          }
+        },
+        "test": {
+          "$ref": "#/$defs/ChipTest",
+          "default": {
+            "mode": "single",
+            "centerNm": 1550.0,
+            "wavelengths": [
+              1540.0,
+              1541.0,
+              1542.0,
+              1543.0,
+              1544.0,
+              1545.0,
+              1546.0,
+              1547.0,
+              1548.0,
+              1549.0,
+              1550.0,
+              1551.0,
+              1552.0,
+              1553.0,
+              1554.0,
+              1555.0,
+              1556.0,
+              1557.0,
+              1558.0,
+              1559.0,
+              1560.0
+            ],
+            "inputs": {},
+            "power": 1.0
+          }
+        },
+        "rules": {
+          "$ref": "#/$defs/ChipRules",
+          "default": {
+            "maxLossDb": 3.0,
+            "maxXtDb": -20.0,
+            "boundary": "on-chip"
+          }
+        },
+        "view": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "View",
+          "type": "object"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "requirement",
+        "assumptions",
+        "design",
+        "control",
+        "test",
+        "rules",
+        "view",
+        "evidence"
+      ],
+      "title": "ChipConfig",
+      "type": "object"
+    },
+    "ChipControl": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Target",
+          "type": "array"
+        },
+        "word": {
+          "default": "",
+          "title": "Word",
+          "type": "string"
+        },
+        "phases": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Phases",
+          "type": "object"
+        },
+        "table": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Table",
+          "type": "object"
+        }
+      },
+      "required": [
+        "target",
+        "word",
+        "phases",
+        "table"
+      ],
+      "title": "ChipControl",
+      "type": "object"
+    },
+    "ChipDesign": {
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Root",
+          "type": "string"
+        },
+        "circuits": {
+          "items": {
+            "$ref": "#/$defs/Circuit"
+          },
+          "title": "Circuits",
+          "type": "array"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ChipModel"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "switches": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Switches",
+          "type": "array"
+        },
+        "overrides": {
+          "additionalProperties": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "default": {},
+          "title": "Overrides",
+          "type": "object"
+        },
+        "layout": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Layout",
+          "type": "object"
+        }
+      },
+      "required": [
+        "root",
+        "circuits",
+        "models",
+        "switches",
+        "overrides",
+        "layout"
+      ],
+      "title": "ChipDesign",
+      "type": "object"
+    },
+    "ChipExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/ChipExtractionRequest"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "cancelled",
+            "failed",
+            "interrupted",
+            "complete",
+            "published"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "done": {
+          "minimum": 0,
+          "title": "Done",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "stage": {
+          "default": "",
+          "title": "Stage",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "previewDigest": {
+          "default": "",
+          "title": "Previewdigest",
+          "type": "string"
+        },
+        "entry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChipLibraryEntry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Evidence",
+          "type": "object"
+        }
+      },
+      "required": [
+        "requestId",
+        "request",
+        "digest",
+        "taskId",
+        "status",
+        "done",
+        "total",
+        "stage",
+        "reason",
+        "previewDigest",
+        "entry",
+        "evidence"
+      ],
+      "title": "ChipExtraction",
+      "type": "object"
+    },
+    "ChipExtractionCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/ChipExtractionRequest"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requestId",
+        "request",
+        "digest"
+      ],
+      "title": "ChipExtractionCreate",
+      "type": "object"
+    },
+    "ChipExtractionPreflight": {
+      "additionalProperties": false,
+      "properties": {
+        "portMap": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Portmap",
+          "type": "object"
+        },
+        "wavelengths": {
+          "items": {
+            "maximum": 1700,
+            "minimum": 1200,
+            "type": "number"
+          },
+          "title": "Wavelengths",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "maximum": 1700,
+            "minimum": 1200,
+            "type": "number"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "solves": {
+          "minimum": 0,
+          "title": "Solves",
+          "type": "integer"
+        },
+        "resources": {
+          "additionalProperties": true,
+          "title": "Resources",
+          "type": "object"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "portMap",
+        "wavelengths",
+        "missing",
+        "solves",
+        "resources",
+        "issues",
+        "digest"
+      ],
+      "title": "ChipExtractionPreflight",
+      "type": "object"
+    },
+    "ChipExtractionPublish": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest"
+      ],
+      "title": "ChipExtractionPublish",
+      "type": "object"
+    },
+    "ChipExtractionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "deviceProjectId": {
+          "title": "Deviceprojectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "portMap": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Portmap",
+          "type": "object"
+        },
+        "wavelengths": {
+          "items": {
+            "maximum": 1700,
+            "minimum": 1200,
+            "type": "number"
+          },
+          "maxItems": 501,
+          "minItems": 1,
+          "title": "Wavelengths",
+          "type": "array"
+        },
+        "chipProjectId": {
+          "default": "",
+          "title": "Chipprojectid",
+          "type": "string"
+        },
+        "chipRevision": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Chiprevision",
+          "type": "integer"
+        },
+        "mergeVersion": {
+          "default": "",
+          "title": "Mergeversion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deviceProjectId",
+        "revision",
+        "taskId",
+        "structureVersion",
+        "id",
+        "name",
+        "version",
+        "portMap",
+        "wavelengths",
+        "chipProjectId",
+        "chipRevision",
+        "mergeVersion"
+      ],
+      "title": "ChipExtractionRequest",
+      "type": "object"
+    },
+    "ChipInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "ref": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Ref",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "name",
+        "params"
+      ],
+      "title": "ChipInstance",
+      "type": "object"
+    },
+    "ChipLibraryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/$defs/ChipModel"
+        },
+        "deviceProjectId": {
+          "title": "Deviceprojectid",
+          "type": "string"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        },
+        "structureDigest": {
+          "title": "Structuredigest",
+          "type": "string"
+        },
+        "portMap": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Portmap",
+          "type": "object"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name",
+        "model",
+        "deviceProjectId",
+        "taskId",
+        "structureVersion",
+        "structureDigest",
+        "portMap",
+        "references"
+      ],
+      "title": "ChipLibraryEntry",
+      "type": "object"
+    },
+    "ChipLink": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "lengthUm": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Lengthum",
+          "type": "number"
+        },
+        "neff": {
+          "default": 2.4,
+          "exclusiveMinimum": 0,
+          "title": "Neff",
+          "type": "number"
+        },
+        "lossDb": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Lossdb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "lengthUm",
+        "neff",
+        "lossDb"
+      ],
+      "title": "ChipLink",
+      "type": "object"
+    },
+    "ChipMatrix": {
+      "additionalProperties": false,
+      "properties": {
+        "inputIds": {
+          "items": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Inputids",
+          "type": "array"
+        },
+        "outputIds": {
+          "items": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Outputids",
+          "type": "array"
+        },
+        "wavelengthNm": {
+          "maximum": 1700,
+          "minimum": 1200,
+          "title": "Wavelengthnm",
+          "type": "number"
+        },
+        "word": {
+          "title": "Word",
+          "type": "string"
+        },
+        "target": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Target",
+          "type": "array"
+        },
+        "powers": {
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Powers",
+          "type": "array"
+        },
+        "normalization": {
+          "const": "output/incident",
+          "default": "output/incident",
+          "title": "Normalization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "inputIds",
+        "outputIds",
+        "wavelengthNm",
+        "word",
+        "target",
+        "powers",
+        "normalization"
+      ],
+      "title": "ChipMatrix",
+      "type": "object"
+    },
+    "ChipMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "ok",
+            "zero-leakage",
+            "zero-target",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "lossDb": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lossdb"
+        },
+        "xtDb": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Xtdb"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "lossDb",
+        "xtDb",
+        "passed"
+      ],
+      "title": "ChipMetric",
+      "type": "object"
+    },
+    "ChipModel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "coupler",
+            "waveguide",
+            "phase",
+            "extracted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/ChipPort"
+          },
+          "title": "Ports",
+          "type": "array"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Params",
+          "type": "object"
+        },
+        "minNm": {
+          "default": 1200,
+          "maximum": 1700,
+          "minimum": 1200,
+          "title": "Minnm",
+          "type": "number"
+        },
+        "maxNm": {
+          "default": 1700,
+          "maximum": 1700,
+          "minimum": 1200,
+          "title": "Maxnm",
+          "type": "number"
+        },
+        "reference": {
+          "default": "facet",
+          "title": "Reference",
+          "type": "string"
+        },
+        "direction": {
+          "const": "forward",
+          "default": "forward",
+          "title": "Direction",
+          "type": "string"
+        },
+        "reflection": {
+          "const": "neglected",
+          "default": "neglected",
+          "title": "Reflection",
+          "type": "string"
+        },
+        "units": {
+          "const": "nm,um,rad,dB",
+          "default": "nm,um,rad,dB",
+          "title": "Units",
+          "type": "string"
+        },
+        "samples": {
+          "additionalProperties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Phasor"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "title": "Samples",
+          "type": "object"
+        },
+        "calibration": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Calibration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "ports",
+        "params",
+        "minNm",
+        "maxNm",
+        "reference",
+        "direction",
+        "reflection",
+        "units",
+        "samples",
+        "calibration"
+      ],
+      "title": "ChipModel",
+      "type": "object"
+    },
+    "ChipModelChange": {
+      "additionalProperties": false,
+      "properties": {
+        "changeId": {
+          "title": "Changeid",
+          "type": "string"
+        },
+        "projectId": {
+          "title": "Projectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "preview": {
+          "$ref": "#/$defs/ChipModelChangePreview"
+        },
+        "attempts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ChipModelChangeAttempt"
+          },
+          "title": "Attempts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changeId",
+        "projectId",
+        "revision",
+        "preview",
+        "attempts"
+      ],
+      "title": "ChipModelChange",
+      "type": "object"
+    },
+    "ChipModelChangeAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixed",
+            "reroute"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "attemptId": {
+          "title": "Attemptid",
+          "type": "string"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "cancelling",
+            "cancelled",
+            "interrupted",
+            "failed",
+            "complete"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChipComparison"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "mode",
+        "requestId",
+        "attemptId",
+        "taskId",
+        "status",
+        "reason",
+        "report"
+      ],
+      "title": "ChipModelChangeAttempt",
+      "type": "object"
+    },
+    "ChipModelChangeCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "modelId": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Modelid",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelId",
+        "version",
+        "digest",
+        "name",
+        "requestId"
+      ],
+      "title": "ChipModelChangeCreate",
+      "type": "object"
+    },
+    "ChipModelChangeIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "exclusiveMinimum": 0,
+          "title": "Expectedrevision",
+          "type": "integer"
+        },
+        "operation": {
+          "default": "replace",
+          "enum": [
+            "replace",
+            "place",
+            "revert"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "baselineId": {
+          "default": "",
+          "title": "Baselineid",
+          "type": "string"
+        },
+        "modelId": {
+          "default": "",
+          "title": "Modelid",
+          "type": "string"
+        },
+        "version": {
+          "default": "",
+          "title": "Version",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "scope": {
+          "default": "current",
+          "enum": [
+            "current",
+            "all"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "revertId": {
+          "default": "",
+          "title": "Revertid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "operation",
+        "baselineId",
+        "modelId",
+        "version",
+        "path",
+        "scope",
+        "revertId"
+      ],
+      "title": "ChipModelChangeIntent",
+      "type": "object"
+    },
+    "ChipModelChangePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "$ref": "#/$defs/ChipModelChangeIntent"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "before": {
+          "additionalProperties": true,
+          "title": "Before",
+          "type": "object"
+        },
+        "after": {
+          "additionalProperties": true,
+          "title": "After",
+          "type": "object"
+        },
+        "missing": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "staleRuns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Staleruns",
+          "type": "array"
+        },
+        "canRetest": {
+          "title": "Canretest",
+          "type": "boolean"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "restoredPaths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Restoredpaths",
+          "type": "array"
+        },
+        "instanceId": {
+          "default": "",
+          "title": "Instanceid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent",
+        "paths",
+        "before",
+        "after",
+        "missing",
+        "conflicts",
+        "staleRuns",
+        "canRetest",
+        "digest",
+        "restoredPaths",
+        "instanceId"
+      ],
+      "title": "ChipModelChangePreview",
+      "type": "object"
+    },
+    "ChipModelChangeRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "$ref": "#/$defs/ChipModelChangeIntent"
+        },
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "retest": {
+          "default": false,
+          "title": "Retest",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "intent",
+        "digest",
+        "requestId",
+        "retest"
+      ],
+      "title": "ChipModelChangeRequest",
+      "type": "object"
+    },
+    "ChipModelChangeRunRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixed",
+            "reroute"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requestid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "requestId"
+      ],
+      "title": "ChipModelChangeRunRequest",
+      "type": "object"
+    },
+    "ChipPort": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "mode": {
+          "default": "TE0",
+          "enum": [
+            "TE0",
+            "TE1"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "direction",
+        "mode"
+      ],
+      "title": "ChipPort",
+      "type": "object"
+    },
+    "ChipRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "title": "Projectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "requestId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Requestid",
+          "type": "string"
+        },
+        "fresh": {
+          "default": false,
+          "title": "Fresh",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "projectId",
+        "revision",
+        "requestId",
+        "fresh"
+      ],
+      "title": "ChipRequest",
+      "type": "object"
+    },
+    "ChipRules": {
+      "additionalProperties": false,
+      "properties": {
+        "maxLossDb": {
+          "default": 3,
+          "title": "Maxlossdb",
+          "type": "number"
+        },
+        "maxXtDb": {
+          "default": -20,
+          "title": "Maxxtdb",
+          "type": "number"
+        },
+        "boundary": {
+          "const": "on-chip",
+          "default": "on-chip",
+          "title": "Boundary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "maxLossDb",
+        "maxXtDb",
+        "boundary"
+      ],
+      "title": "ChipRules",
+      "type": "object"
+    },
+    "ChipRun": {
+      "additionalProperties": false,
+      "properties": {
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "projectId": {
+          "title": "Projectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "designVersion": {
+          "exclusiveMinimum": 0,
+          "title": "Designversion",
+          "type": "integer"
+        },
+        "solver": {
+          "title": "Solver",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "live",
+            "cache",
+            "archive"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        }
+      },
+      "required": [
+        "taskId",
+        "projectId",
+        "revision",
+        "designVersion",
+        "solver",
+        "source",
+        "origin",
+        "result"
+      ],
+      "title": "ChipRun",
+      "type": "object"
+    },
+    "ChipSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "title": "Projectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "designVersion": {
+          "exclusiveMinimum": 0,
+          "title": "Designversion",
+          "type": "integer"
+        },
+        "parent": {
+          "minimum": 0,
+          "title": "Parent",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/ChipConfig"
+        }
+      },
+      "required": [
+        "projectId",
+        "revision",
+        "designVersion",
+        "parent",
+        "config"
+      ],
+      "title": "ChipSnapshot",
+      "type": "object"
+    },
+    "ChipTest": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "single",
+          "enum": [
+            "single",
+            "route",
+            "all",
+            "sweep"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "centerNm": {
+          "default": 1550,
+          "maximum": 1700,
+          "minimum": 1200,
+          "title": "Centernm",
+          "type": "number"
+        },
+        "wavelengths": {
+          "items": {
+            "maximum": 1700,
+            "minimum": 1200,
+            "type": "number"
+          },
+          "maxItems": 501,
+          "title": "Wavelengths",
+          "type": "array"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Phasor"
+          },
+          "default": {},
+          "title": "Inputs",
+          "type": "object"
+        },
+        "power": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Power",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mode",
+        "centerNm",
+        "wavelengths",
+        "inputs",
+        "power"
+      ],
+      "title": "ChipTest",
+      "type": "object"
+    },
+    "Circuit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/ChipPort"
+          },
+          "title": "Ports",
+          "type": "array"
+        },
+        "instances": {
+          "items": {
+            "$ref": "#/$defs/ChipInstance"
+          },
+          "title": "Instances",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/ChipLink"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "bindings": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Bindings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "ports",
+        "instances",
+        "links",
+        "bindings"
+      ],
+      "title": "Circuit",
+      "type": "object"
+    },
+    "Complete": {
+      "additionalProperties": false,
+      "properties": {
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "complete",
+          "title": "Kind",
+          "type": "string"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskId",
+        "sequence",
+        "kind",
+        "structureVersion"
+      ],
+      "title": "Complete",
+      "type": "object"
+    },
+    "ControlPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "xNm": {
+          "exclusiveMinimum": 0,
+          "title": "Xnm",
+          "type": "number"
+        },
+        "centerNm": {
+          "exclusiveMinimum": 0,
+          "title": "Centernm",
+          "type": "number"
+        },
+        "widthNm": {
+          "exclusiveMinimum": 0,
+          "title": "Widthnm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "xNm",
+        "centerNm",
+        "widthNm"
+      ],
+      "title": "ControlPoint",
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "enum": [
+            "normal",
+            "tight",
+            "insufficient"
+          ],
+          "title": "Risk",
+          "type": "string"
+        },
+        "conservative": {
+          "title": "Conservative",
+          "type": "boolean"
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "risk",
+        "conservative",
+        "memory",
+        "disk",
+        "reasons",
+        "suggestions"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "DeviceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "forward",
+            "topology",
+            "geometry",
+            "joint"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "material": {
+          "default": "SOI",
+          "enum": [
+            "SOI",
+            "SiN"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "thicknessNm": {
+          "default": 220,
+          "maximum": 500,
+          "minimum": 100,
+          "title": "Thicknessnm",
+          "type": "integer"
+        },
+        "widthUm": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Widthum",
+          "type": "number"
+        },
+        "heightUm": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Heightum",
+          "type": "number"
+        },
+        "gridNm": {
+          "maximum": 100,
+          "minimum": 10,
+          "title": "Gridnm",
+          "type": "integer"
+        },
+        "minFeatureNm": {
+          "default": 100,
+          "maximum": 300,
+          "minimum": 50,
+          "title": "Minfeaturenm",
+          "type": "integer"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Ports",
+          "type": "array"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/OperatingCase"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Cases",
+          "type": "array"
+        },
+        "objectives": {
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "maxItems": 256,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/$defs/Guide"
+          },
+          "maxItems": 64,
+          "title": "Guides",
+          "type": "array"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/Variable"
+          },
+          "title": "Variables",
+          "type": "array"
+        },
+        "initialMask": {
+          "$ref": "#/$defs/Mask"
+        },
+        "topologyMask": {
+          "$ref": "#/$defs/Mask"
+        },
+        "densityLower": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Densitylower",
+          "type": "number"
+        },
+        "densityUpper": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Densityupper",
+          "type": "number"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "iterations": {
+          "default": 0,
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "learningRate": {
+          "default": 0.025,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Learningrate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "mode",
+        "widthUm",
+        "heightUm",
+        "gridNm",
+        "ports",
+        "cases"
+      ],
+      "title": "DeviceConfig",
+      "type": "object"
+    },
+    "DevicePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "iteration": {
+          "minimum": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "elapsedSec": {
+          "minimum": 0,
+          "title": "Elapsedsec",
+          "type": "number"
+        },
+        "structure": {
+          "$ref": "#/$defs/DeviceStructure"
+        },
+        "valuesNm": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Valuesnm",
+          "type": "array"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/CaseMetrics"
+          },
+          "title": "Cases",
+          "type": "array"
+        },
+        "terms": {
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "title": "Terms",
+          "type": "array"
+        },
+        "loss": {
+          "minimum": 0,
+          "title": "Loss",
+          "type": "number"
+        },
+        "met": {
+          "type": "boolean"
+        },
+        "highLowGap": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "iteration",
+        "elapsedSec",
+        "structure",
+        "valuesNm",
+        "cases",
+        "terms",
+        "loss"
+      ],
+      "title": "DevicePoint",
+      "type": "object"
+    },
+    "DeviceProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "format": {
+          "const": "photonic-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "kind": {
+          "const": "progress",
+          "title": "Kind",
+          "type": "string"
+        },
+        "iteration": {
+          "minimum": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "point": {
+          "$ref": "#/$defs/DevicePoint"
+        },
+        "log": {
+          "$ref": "#/$defs/LogEntry"
+        },
+        "structure": {
+          "$ref": "#/$defs/DeviceStructure"
+        }
+      },
+      "required": [
+        "taskId",
+        "sequence",
+        "format",
+        "kind",
+        "iteration",
+        "total",
+        "point",
+        "log",
+        "structure"
+      ],
+      "title": "DeviceProgress",
+      "type": "object"
+    },
+    "DeviceProject": {
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Projectid",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "designVersion": {
+          "exclusiveMinimum": 0,
+          "title": "Designversion",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/DeviceConfig"
+        },
+        "taskId": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "type": "string"
+        },
+        "structureVersion": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectId",
+        "revision",
+        "designVersion",
+        "config"
+      ],
+      "title": "DeviceProject",
+      "type": "object"
+    },
+    "DeviceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "requestId": {
+          "title": "Requestid",
+          "type": "string"
+        },
+        "configVersion": {
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/DeviceConfig"
+        }
+      },
+      "required": [
+        "requestId",
+        "configVersion",
+        "config"
+      ],
+      "title": "DeviceRequest",
+      "type": "object"
+    },
+    "DeviceResult": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "photonic-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "live",
+            "precomputed"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "configVersion": {
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/DeviceConfig"
+        },
+        "structure": {
+          "$ref": "#/$defs/DeviceStructure"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/CaseResult"
+          },
+          "title": "Cases",
+          "type": "array"
+        },
+        "curve": {
+          "items": {
+            "$ref": "#/$defs/DevicePoint"
+          },
+          "title": "Curve",
+          "type": "array"
+        },
+        "logs": {
+          "items": {
+            "$ref": "#/$defs/LogEntry"
+          },
+          "title": "Logs",
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "#/$defs/Metadata"
+        }
+      },
+      "required": [
+        "format",
+        "source",
+        "taskId",
+        "configVersion",
+        "config",
+        "structure",
+        "cases",
+        "curve",
+        "logs",
+        "metadata"
+      ],
+      "title": "DeviceResult",
+      "type": "object"
+    },
+    "DeviceSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "snapshot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "format": {
+          "const": "photonic-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        },
+        "configVersion": {
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "cancelling",
+            "complete",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "iteration": {
+          "minimum": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "curve": {
+          "items": {
+            "$ref": "#/$defs/DevicePoint"
+          },
+          "title": "Curve",
+          "type": "array"
+        },
+        "logs": {
+          "items": {
+            "$ref": "#/$defs/LogEntry"
+          },
+          "title": "Logs",
+          "type": "array"
+        },
+        "structure": {
+          "$ref": "#/$defs/DeviceStructure"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "format",
+        "taskId",
+        "structureVersion",
+        "configVersion",
+        "status",
+        "sequence",
+        "iteration",
+        "total",
+        "curve",
+        "logs"
+      ],
+      "title": "DeviceSnapshot",
+      "type": "object"
+    },
+    "DeviceStructure": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "widthUm": {
+          "exclusiveMinimum": 0,
+          "title": "Widthum",
+          "type": "number"
+        },
+        "heightUm": {
+          "exclusiveMinimum": 0,
+          "title": "Heightum",
+          "type": "number"
+        },
+        "gridNm": {
+          "exclusiveMinimum": 0,
+          "title": "Gridnm",
+          "type": "number"
+        },
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "title": "Ports",
+          "type": "array"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/$defs/Guide"
+          },
+          "title": "Guides",
+          "type": "array"
+        },
+        "mask": {
+          "$ref": "#/$defs/Mask"
+        }
+      },
+      "required": [
+        "version",
+        "widthUm",
+        "heightUm",
+        "gridNm",
+        "ports",
+        "guides",
+        "mask"
+      ],
+      "title": "DeviceStructure",
+      "type": "object"
+    },
+    "DeviceTestRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "photonic-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        },
+        "conditions": {
+          "$ref": "#/$defs/OperatingCase"
+        }
+      },
+      "required": [
+        "format",
+        "sequence",
+        "structureVersion",
+        "conditions"
+      ],
+      "title": "DeviceTestRequest",
+      "type": "object"
+    },
+    "DeviceTestResult": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "photonic-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "structureVersion": {
+          "title": "Structureversion",
+          "type": "string"
+        },
+        "conditions": {
+          "$ref": "#/$defs/OperatingCase"
+        },
+        "source": {
+          "const": "live",
+          "title": "Source",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/CaseResult"
+        }
+      },
+      "required": [
+        "format",
+        "sequence",
+        "structureVersion",
+        "conditions",
+        "source",
+        "result"
+      ],
+      "title": "DeviceTestResult",
+      "type": "object"
+    },
+    "EstimateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "configVersion": {
+          "minimum": 0,
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "config": {
+          "additionalProperties": true,
+          "title": "Config",
+          "type": "object"
+        }
+      },
+      "required": [
+        "configVersion",
+        "config"
+      ],
+      "title": "EstimateRequest",
+      "type": "object"
+    },
+    "EstimateResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "configVersion": {
+          "minimum": 0,
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "presets": {
+          "items": {
+            "$ref": "#/$defs/MeshOption"
+          },
+          "title": "Presets",
+          "type": "array"
+        },
+        "gridNm": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gridnm"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeshSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot": {
+          "$ref": "#/$defs/HostSnapshot"
+        },
+        "estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResourceEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "object"
+        }
+      },
+      "required": [
+        "configVersion",
+        "presets",
+        "gridNm",
+        "size",
+        "snapshot",
+        "estimate",
+        "decision",
+        "errors"
+      ],
+      "title": "EstimateResponse",
+      "type": "object"
+    },
+    "Excitation": {
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Port",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "TE0",
+            "TE1"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "amplitude": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Amplitude",
+          "type": "number"
+        },
+        "phaseDeg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Phasedeg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "port",
+        "mode",
+        "amplitude",
+        "phaseDeg"
+      ],
+      "title": "Excitation",
+      "type": "object"
+    },
+    "Failed": {
+      "additionalProperties": false,
+      "properties": {
+        "taskId": {
+          "title": "Taskid",
+          "type": "string"
+        },
+        "sequence": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "failed",
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskId",
+        "sequence",
+        "kind",
+        "reason"
+      ],
+      "title": "Failed",
+      "type": "object"
+    },
+    "FieldMatrix": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "exclusiveMinimum": 0,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "rows": {
+          "exclusiveMinimum": 0,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "origin": {
+          "const": "lower-left",
+          "title": "Origin",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "peak",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "xMinUm": {
+          "title": "Xminum",
+          "type": "number"
+        },
+        "yMinUm": {
+          "title": "Yminum",
+          "type": "number"
+        },
+        "widthUm": {
+          "exclusiveMinimum": 0,
+          "title": "Widthum",
+          "type": "number"
+        },
+        "heightUm": {
+          "exclusiveMinimum": 0,
+          "title": "Heightum",
+          "type": "number"
+        },
+        "real": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "number"
+          },
+          "title": "Real",
+          "type": "array"
+        },
+        "intensity": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Intensity",
+          "type": "array"
+        },
+        "component": {
+          "enum": [
+            "Ey",
+            "Ez"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "origin",
+        "normalization",
+        "xMinUm",
+        "yMinUm",
+        "widthUm",
+        "heightUm",
+        "real",
+        "intensity"
+      ],
+      "title": "FieldMatrix",
+      "type": "object"
+    },
+    "Guide": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "End",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/ControlPoint"
+          },
+          "maxItems": 128,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "points"
+      ],
+      "title": "Guide",
+      "type": "object"
+    },
+    "Health": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "maxCells": {
+          "title": "Maxcells",
+          "type": "integer"
+        },
+        "maxWork": {
+          "title": "Maxwork",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "model",
+        "maxCells",
+        "maxWork"
+      ],
+      "title": "Health",
+      "type": "object"
+    },
+    "HostSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "sampledAt": {
+          "title": "Sampledat",
+          "type": "string"
+        },
+        "totalBytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Totalbytes"
+        },
+        "availableBytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Availablebytes"
+        },
+        "diskFreeBytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Diskfreebytes"
+        },
+        "cpuCount": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cpucount"
+        },
+        "cpuPercent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cpupercent"
+        }
+      },
+      "required": [
+        "sampledAt",
+        "totalBytes",
+        "availableBytes",
+        "diskFreeBytes",
+        "cpuCount",
+        "cpuPercent"
+      ],
+      "title": "HostSnapshot",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "properties": {
+        "low": {
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        },
+        "high": {
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "high"
+      ],
+      "title": "Interval",
+      "type": "object"
+    },
+    "LogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "iteration": {
+          "minimum": 0,
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "iteration",
+        "message",
+        "level"
+      ],
+      "title": "LogEntry",
+      "type": "object"
+    },
+    "Mask": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "exclusiveMinimum": 0,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "rows": {
+          "exclusiveMinimum": 0,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "values": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "values"
+      ],
+      "title": "Mask",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Port",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "TE0",
+            "TE1"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "power": {
+          "minimum": 0,
+          "title": "Power",
+          "type": "number"
+        }
+      },
+      "required": [
+        "port",
+        "mode",
+        "power"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "MeshOption": {
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "enum": [
+            "quick",
+            "standard",
+            "fine",
+            "verify"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "gridNm": {
+          "maximum": 100,
+          "minimum": 10,
+          "title": "Gridnm",
+          "type": "integer"
+        },
+        "targetNm": {
+          "minimum": 0,
+          "title": "Targetnm",
+          "type": "integer"
+        },
+        "limiting": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limiting",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeshSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "preset",
+        "gridNm",
+        "targetNm",
+        "limiting",
+        "notes",
+        "error",
+        "size"
+      ],
+      "title": "MeshOption",
+      "type": "object"
+    },
+    "MeshSize": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "exclusiveMinimum": 0,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "rows": {
+          "exclusiveMinimum": 0,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "fullColumns": {
+          "exclusiveMinimum": 0,
+          "title": "Fullcolumns",
+          "type": "integer"
+        },
+        "fullRows": {
+          "exclusiveMinimum": 0,
+          "title": "Fullrows",
+          "type": "integer"
+        },
+        "cells": {
+          "exclusiveMinimum": 0,
+          "title": "Cells",
+          "type": "integer"
+        },
+        "widthNm": {
+          "exclusiveMinimum": 0,
+          "title": "Widthnm",
+          "type": "integer"
+        },
+        "heightNm": {
+          "exclusiveMinimum": 0,
+          "title": "Heightnm",
+          "type": "integer"
+        },
+        "wavelengthCells": {
+          "exclusiveMinimum": 0,
+          "title": "Wavelengthcells",
+          "type": "number"
+        },
+        "widthCells": {
+          "exclusiveMinimum": 0,
+          "title": "Widthcells",
+          "type": "number"
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "fullColumns",
+        "fullRows",
+        "cells",
+        "widthNm",
+        "heightNm",
+        "wavelengthCells",
+        "widthCells"
+      ],
+      "title": "MeshSize",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "engineVersion": {
+          "title": "Engineversion",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "elapsedSec": {
+          "title": "Elapsedsec",
+          "type": "number"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "engineVersion",
+        "seed",
+        "elapsedSec",
+        "model",
+        "parameters"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "case": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Case",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "min",
+            "max",
+            "target",
+            "ratio"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/Channel"
+          },
+          "minItems": 1,
+          "title": "Outputs",
+          "type": "array"
+        },
+        "weight": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "target": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "ratios": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "tolerance": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "threshold": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "case",
+        "kind",
+        "outputs"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "OperatingCase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "wavelength": {
+          "maximum": 1700,
+          "minimum": 1200,
+          "title": "Wavelength",
+          "type": "integer"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Excitation"
+          },
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "normalization": {
+          "default": "incident",
+          "enum": [
+            "incident",
+            "single"
+          ],
+          "title": "Normalization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wavelength",
+        "inputs"
+      ],
+      "title": "OperatingCase",
+      "type": "object"
+    },
+    "Phasor": {
+      "additionalProperties": false,
+      "properties": {
+        "re": {
+          "title": "Re",
+          "type": "number"
+        },
+        "im": {
+          "title": "Im",
+          "type": "number"
+        }
+      },
+      "required": [
+        "re",
+        "im"
+      ],
+      "title": "Phasor",
+      "type": "object"
+    },
+    "Port": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "centerNm": {
+          "exclusiveMinimum": 0,
+          "title": "Centernm",
+          "type": "number"
+        },
+        "widthNm": {
+          "exclusiveMinimum": 0,
+          "title": "Widthnm",
+          "type": "number"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "TE0",
+              "TE1"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Modes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "centerNm",
+        "widthNm",
+        "modes"
+      ],
+      "title": "Port",
+      "type": "object"
+    },
+    "ResourceEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "workload": {
+          "$ref": "#/$defs/Workload"
+        },
+        "peakBytes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outputBytes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "writeBytes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "extrapolated": {
+          "title": "Extrapolated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "workload",
+        "peakBytes",
+        "outputBytes",
+        "writeBytes",
+        "seconds",
+        "basis",
+        "extrapolated"
+      ],
+      "title": "ResourceEstimate",
+      "type": "object"
+    },
+    "TemplateDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/TemplateMeta"
+        },
+        "config": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChipConfig"
+            },
+            {
+              "$ref": "#/$defs/DeviceConfig"
+            }
+          ],
+          "title": "Config"
+        }
+      },
+      "required": [
+        "meta",
+        "config"
+      ],
+      "title": "TemplateDetail",
+      "type": "object"
+    },
+    "TemplateMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "chip",
+            "device",
+            "circuit"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "study": {
+          "title": "Study",
+          "type": "string"
+        },
+        "estimateHint": {
+          "title": "Estimatehint",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "preview": {
+          "$ref": "#/$defs/TemplatePreview"
+        },
+        "defaults": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Defaults",
+          "type": "object"
+        },
+        "ports": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Port"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/ChipPort"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Ports"
+        },
+        "cases": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/OperatingCase"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/ChipTest"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Cases"
+        },
+        "objectives": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Objective"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/ChipRules"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Objectives"
+        },
+        "nextSteps": {
+          "items": {
+            "$ref": "#/$defs/TemplateStep"
+          },
+          "title": "Nextsteps",
+          "type": "array"
+        },
+        "example": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "category",
+        "name",
+        "summary",
+        "description",
+        "study",
+        "estimateHint",
+        "assumptions",
+        "limits",
+        "preview",
+        "defaults",
+        "ports",
+        "cases",
+        "objectives",
+        "nextSteps"
+      ],
+      "title": "TemplateMeta",
+      "type": "object"
+    },
+    "TemplatePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "ports": {
+          "items": {
+            "$ref": "#/$defs/TemplatePreviewPort"
+          },
+          "title": "Ports",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ports",
+        "nodes"
+      ],
+      "title": "TemplatePreview",
+      "type": "object"
+    },
+    "TemplatePreviewPort": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "centerNm": {
+          "title": "Centernm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "centerNm"
+      ],
+      "title": "TemplatePreviewPort",
+      "type": "object"
+    },
+    "TemplateStep": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "project",
+            "simulation",
+            "setup",
+            "ports",
+            "guides",
+            "cases",
+            "goals",
+            "run",
+            "results"
+          ],
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "target"
+      ],
+      "title": "TemplateStep",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "objective": {
+          "$ref": "#/$defs/Objective"
+        },
+        "measured": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Measured",
+          "type": "array"
+        },
+        "loss": {
+          "minimum": 0,
+          "title": "Loss",
+          "type": "number"
+        },
+        "met": {
+          "title": "Met",
+          "type": "boolean"
+        },
+        "decision": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "objective",
+        "measured",
+        "loss",
+        "met"
+      ],
+      "title": "Term",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "guide": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[\\w-]+$",
+          "title": "Guide",
+          "type": "string"
+        },
+        "point": {
+          "minimum": 0,
+          "title": "Point",
+          "type": "integer"
+        },
+        "parameter": {
+          "enum": [
+            "widthNm",
+            "centerNm"
+          ],
+          "title": "Parameter",
+          "type": "string"
+        },
+        "lower": {
+          "exclusiveMinimum": 0,
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "exclusiveMinimum": 0,
+          "title": "Upper",
+          "type": "number"
+        },
+        "unit": {
+          "const": "nm",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guide",
+        "point",
+        "parameter",
+        "lower",
+        "upper",
+        "unit"
+      ],
+      "title": "Variable",
+      "type": "object"
+    },
+    "Workload": {
+      "additionalProperties": false,
+      "properties": {
+        "calibrations": {
+          "minimum": 0,
+          "title": "Calibrations",
+          "type": "integer"
+        },
+        "forward": {
+          "minimum": 0,
+          "title": "Forward",
+          "type": "integer"
+        },
+        "adjoint": {
+          "minimum": 0,
+          "title": "Adjoint",
+          "type": "integer"
+        },
+        "cellSolves": {
+          "minimum": 0,
+          "title": "Cellsolves",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "calibrations",
+        "forward",
+        "adjoint",
+        "cellSolves"
+      ],
+      "title": "Workload",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Health"
+    },
+    {
+      "$ref": "#/$defs/Complete"
+    },
+    {
+      "$ref": "#/$defs/Failed"
+    },
+    {
+      "$ref": "#/$defs/Cancelled"
+    },
+    {
+      "$ref": "#/$defs/EstimateRequest"
+    },
+    {
+      "$ref": "#/$defs/EstimateResponse"
+    },
+    {
+      "$ref": "#/$defs/TemplateMeta"
+    },
+    {
+      "$ref": "#/$defs/TemplateDetail"
+    },
+    {
+      "$ref": "#/$defs/DeviceProject"
+    },
+    {
+      "$ref": "#/$defs/ChipLibraryEntry"
+    },
+    {
+      "$ref": "#/$defs/ChipSnapshot"
+    },
+    {
+      "$ref": "#/$defs/ChipRequest"
+    },
+    {
+      "$ref": "#/$defs/ChipRun"
+    },
+    {
+      "$ref": "#/$defs/ChipMatrix"
+    },
+    {
+      "$ref": "#/$defs/ChipMetric"
+    },
+    {
+      "$ref": "#/$defs/ChipBaselineRequest"
+    },
+    {
+      "$ref": "#/$defs/ChipBaseline"
+    },
+    {
+      "$ref": "#/$defs/ChipModelChange"
+    },
+    {
+      "$ref": "#/$defs/ChipModelChangeRequest"
+    },
+    {
+      "$ref": "#/$defs/ChipModelChangeCreate"
+    },
+    {
+      "$ref": "#/$defs/ChipModelChangeRunRequest"
+    },
+    {
+      "$ref": "#/$defs/ChipExtraction"
+    },
+    {
+      "$ref": "#/$defs/ChipExtractionCreate"
+    },
+    {
+      "$ref": "#/$defs/ChipExtractionPreflight"
+    },
+    {
+      "$ref": "#/$defs/ChipExtractionPublish"
+    },
+    {
+      "$ref": "#/$defs/DeviceRequest"
+    },
+    {
+      "$ref": "#/$defs/DeviceResult"
+    },
+    {
+      "$ref": "#/$defs/DeviceProgress"
+    },
+    {
+      "$ref": "#/$defs/DeviceSnapshot"
+    },
+    {
+      "$ref": "#/$defs/DeviceTestRequest"
+    },
+    {
+      "$ref": "#/$defs/DeviceTestResult"
+    }
+  ],
+  "title": "StudioContract"
+}

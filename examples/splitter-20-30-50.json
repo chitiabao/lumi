@@ -1,0 +1,39 @@
+{
+  "requestId": "custom-20-30-50",
+  "configVersion": 1,
+  "config": {
+    "name": "自定义三路分光器",
+    "mode": "topology",
+    "material": "SOI",
+    "thicknessNm": 220,
+    "widthUm": 2.4,
+    "heightUm": 3.3,
+    "gridNm": 100,
+    "minFeatureNm": 150,
+    "seed": 42,
+    "iterations": 32,
+    "learningRate": 0.01,
+    "ports": [
+      {"id": "source", "side": "left", "centerNm": 1650, "widthNm": 450, "modes": ["TE0"]},
+      {"id": "upper", "side": "right", "centerNm": 2750, "widthNm": 450, "modes": ["TE0"]},
+      {"id": "middle", "side": "right", "centerNm": 1650, "widthNm": 450, "modes": ["TE0"]},
+      {"id": "lower", "side": "right", "centerNm": 550, "widthNm": 450, "modes": ["TE0"]}
+    ],
+    "cases": [{
+      "id": "split", "wavelength": 1550, "normalization": "incident",
+      "inputs": [{"port": "source", "mode": "TE0", "amplitude": 1, "phaseDeg": 0}]
+    }],
+    "objectives": [
+      {
+        "id": "distribution", "case": "split", "kind": "ratio",
+        "outputs": [{"port": "upper", "mode": "TE0"}, {"port": "middle", "mode": "TE0"}, {"port": "lower", "mode": "TE0"}],
+        "ratios": [0.2, 0.3, 0.5], "tolerance": 0.03, "weight": 1
+      },
+      {
+        "id": "throughput", "case": "split", "kind": "min",
+        "outputs": [{"port": "upper", "mode": "TE0"}, {"port": "middle", "mode": "TE0"}, {"port": "lower", "mode": "TE0"}],
+        "target": 0.55, "weight": 4
+      }
+    ]
+  }
+}

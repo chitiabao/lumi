@@ -1,0 +1,144 @@
+.assistant-copy {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  vertical-align: middle;
+}
+
+.assistant-copy:hover,
+.assistant-copy:focus-visible { background: var(--hover); color: var(--heading); }
+.assistant-copy[data-status="copied"] { color: var(--success); }
+.assistant-copy[data-status="failed"] { color: var(--destructive); }
+
+.assistant-markdown {
+  min-width: 0;
+  max-width: 100%;
+  contain: inline-size;
+  color: var(--foreground);
+  font: 13px/1.7 var(--studio-sans);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.assistant-markdown :where(p, ul, ol, blockquote, .assistant-code, .assistant-table, .katex-display) {
+  margin-block: .8em;
+}
+
+.assistant-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.25em 0 .45em;
+  color: var(--heading);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.assistant-markdown h1 { font-size: 17px; }
+.assistant-markdown h2 { font-size: 15px; }
+.assistant-markdown h3 { font-size: 14px; }
+.assistant-markdown strong { color: var(--heading); font-weight: 600; }
+.assistant-markdown hr { margin: 1.2em 0; border-top: 1px solid var(--border); }
+.assistant-markdown a { color: var(--chart-1); text-decoration: underline; text-underline-offset: 3px; }
+.assistant-markdown a:hover { color: var(--wave-foreground); }
+.assistant-markdown blockquote {
+  padding-inline-start: .9em;
+  border-inline-start: 3px solid var(--input);
+  color: var(--muted-foreground);
+}
+
+.assistant-markdown ul { list-style: disc; }
+.assistant-markdown ol { list-style: decimal; }
+.assistant-markdown :is(ul, ol) { padding-inline-start: 1.55em; }
+.assistant-markdown li::marker { color: var(--muted-foreground); }
+.assistant-markdown li + li { margin-top: .32em; }
+.assistant-markdown li :is(ul, ol, p) { margin-block: .32em; }
+.assistant-markdown .task-list-item { list-style: none; }
+.assistant-markdown .task-list-item input {
+  width: 1em;
+  margin-inline: -1.55em .3em;
+  vertical-align: middle;
+  accent-color: var(--primary);
+}
+
+.assistant-markdown :not(pre) > code {
+  padding: .12em .32em;
+  background: var(--secondary);
+  color: var(--heading);
+  border-radius: 4px;
+  font: .94em var(--studio-mono);
+  white-space: break-spaces;
+  box-decoration-break: clone;
+}
+
+.assistant-markdown :is(.assistant-code, .assistant-table) {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--card);
+}
+
+.assistant-markdown .assistant-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 5px 3px 11px;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--control);
+  color: var(--muted-foreground);
+  font: 12px var(--studio-mono);
+}
+
+.assistant-markdown .assistant-code-bar > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.assistant-markdown :is(pre, .assistant-table, .katex-display) {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.assistant-markdown pre {
+  margin: 0;
+  padding: 10px 11px;
+  font: 12px/1.65 var(--studio-mono);
+  white-space: pre;
+  tab-size: 2;
+}
+
+.assistant-markdown pre code { font: inherit; }
+.assistant-markdown :is(.hljs-comment, .hljs-quote) { color: var(--muted-foreground); }
+.assistant-markdown :is(.hljs-keyword, .hljs-selector-tag, .hljs-meta) { color: var(--accent-foreground); }
+.assistant-markdown :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: var(--success); }
+.assistant-markdown :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name) { color: var(--chart-1); }
+.assistant-markdown :is(.hljs-number, .hljs-literal, .hljs-type, .hljs-built_in) { color: var(--warning); }
+.assistant-markdown :is(.hljs-variable, .hljs-deletion) { color: var(--destructive); }
+
+.assistant-markdown table { width: 100%; font-size: 12px; line-height: 1.55; }
+.assistant-markdown :is(th, td) {
+  min-width: 5.5em;
+  padding: 6px 9px;
+  text-align: start;
+  vertical-align: top;
+}
+.assistant-markdown th { color: var(--heading); background: var(--control); font-weight: 600; }
+.assistant-markdown td { border-top: 1px solid var(--border); }
+.assistant-markdown .katex { font-size: 1.07em; }
+.assistant-markdown .katex-display { padding-block: .35em; }
+.assistant-markdown .katex-display > .katex { width: max-content; min-width: 100%; }
+.assistant-markdown :not(.katex-display) > .katex {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.assistant-markdown > :first-child,
+.assistant-markdown :is(li, blockquote) > :first-child { margin-top: 0; }
+.assistant-markdown > :last-child,
+.assistant-markdown :is(li, blockquote) > :last-child { margin-bottom: 0; }

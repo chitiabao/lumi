@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./theme.css";
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@layer base {
+  html { font-family: var(--studio-sans); }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-size: 13px; line-height: 1.55; }
+  * { border-color: var(--border); scrollbar-color: var(--input) transparent; scrollbar-width: thin; }
+  ::selection { background: var(--accent); color: var(--heading); }
+  input, textarea { caret-color: var(--ring); }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+}

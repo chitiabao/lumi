@@ -1,0 +1,5 @@
+.device-toggle[aria-pressed=true] { background: var(--accent); color: var(--accent-foreground); }
+.device-switch { display: flex; border-radius: var(--radius); padding: 3px; background: var(--rail); border: 1px solid var(--border); }
+.device-switch button { display: flex; gap: 6px; align-items: center; padding: 4px 11px; border-radius: var(--radius); color: var(--muted-foreground); white-space: nowrap; font-size: 12px; }
+.device-switch button:disabled { opacity: .45; }
+.device-switch button[aria-pressed=true] { color: var(--heading); background: var(--hover); }

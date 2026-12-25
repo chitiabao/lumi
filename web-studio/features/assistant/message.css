@@ -1,0 +1,86 @@
+.message-user {
+  width: fit-content;
+  max-width: 88%;
+  margin-inline-start: auto;
+  padding: 8px 12px;
+  border-radius: 15px;
+  background: var(--secondary);
+  color: var(--heading);
+  font: 13px/1.6 var(--studio-sans);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-assistant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+  color: var(--foreground);
+  font: 12px/1.65 var(--studio-sans);
+  overflow-wrap: anywhere;
+}
+
+.message-assistant:empty { display: none; }
+.message-detail + .message-detail { margin-top: -5px; }
+.message-detail > summary,
+.message-stream {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 26px;
+  color: var(--muted-foreground);
+}
+
+.message-detail > summary {
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  border-radius: var(--radius);
+}
+
+.message-detail > summary::-webkit-details-marker { display: none; }
+.message-detail > summary:hover,
+.message-detail[open] > summary { color: var(--heading); }
+.message-detail > summary svg { flex: none; }
+.message-detail > summary span { font-size: 11px; }
+.message-detail[open] > summary svg:last-child { transform: rotate(90deg); }
+
+.message-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 4px 0 6px 6px;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-result .assistant-markdown { color: var(--muted-foreground); font-size: inherit; }
+.message-result strong { color: var(--heading); font-weight: 600; }
+.message-implement {
+  background: var(--secondary);
+  margin-top: 3px;
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  color: var(--heading);
+}
+
+.message-implement:hover { background: var(--hover); }
+.message-stream::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .message-stream::before { animation: message-pulse 1s ease-in-out infinite alternate; }
+  .message-detail > summary svg:last-child { transition: transform 140ms ease; }
+}
+
+@keyframes message-pulse { to { opacity: .3; } }
